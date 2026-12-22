@@ -29,3 +29,6 @@
 - [x] Correct robots and sitemap to mascons.in and exclude deleted standalone AI content
 - [x] Verify both redirects, sitemap destinations, and desktop/mobile navigation
 - [x] Review the company deck against website products and record owner confirmation that all five additions are launch-ready
+- [x] Add the five launch-ready deck products to Solutions and update the homepage product count
+- [x] Remove the Canada office address from the website while keeping Bengaluru
+- [x] Verify all fifteen products and address changes on desktop and mobile

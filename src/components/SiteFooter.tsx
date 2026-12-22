@@ -54,13 +54,6 @@ export function SiteFooter() {
                   <span>652, 22nd Cross, 23rd Main Rd, Parangi Palaya, Sector 2, HSR Layout, Bengaluru, Karnataka 560102</span>
                 </div>
               </li>
-              <li className="flex items-start gap-2">
-                <MapPin className="h-4 w-4 mt-0.5 shrink-0" />
-                <div>
-                  <p className="font-medium text-foreground/80">Canada Office</p>
-                  <span>295 The West Mall, Etobicoke ON M9C 4Z4, Canada</span>
-                </div>
-              </li>
             </ul>
           </div>
         </div>

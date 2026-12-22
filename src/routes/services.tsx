@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { Wallet, CreditCard, Send, Receipt, Building2, Layers, Landmark, Store, Gift, Banknote, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Wallet, CreditCard, Send, Receipt, Building2, Layers, Landmark, Store, Gift, Banknote, ArrowRight, CheckCircle2, Cpu, Coins, Network, BrainCircuit, Workflow } from "lucide-react";
 import fintechHero from "@/assets/fintech-global-team.jpg";
 import walletPhoto from "@/assets/merchant-counter-payment.jpg";
 import globalPhoto from "@/assets/cross-border-people.jpg";
@@ -18,11 +18,11 @@ import paymentGateway from "@/assets/payment-gateway.jpg.asset.json";
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Fintech Solutions | Wallets, Cards, Loyalty, Payment Gateway — Mascons" },
-      { name: "description", content: "Mascons builds white-label fintech platforms: digital wallets, prepaid & credit card issuing, cross-border remittance, branchless banking, HRMS & expense management, Banking-as-a-Service (BaaS) APIs, loan origination & management systems, merchant acquiring, loyalty & rewards, and payment gateways. Launch in weeks." },
+      { title: "15 Fintech Solutions | Payments, Cards & Lending — Mascons" },
+      { name: "description", content: "Explore 15 launch-ready Mascons platforms: wallets, card management and processing, fiat and stablecoin remittance, BaaS, branchless banking, UPI switch, lending, AI business lending, merchant acquiring, payment gateway and orchestration, loyalty, and HRMS & expense management." },
       { name: "keywords", content: "fintech software development, white label digital wallet, card management platform, card issuing software, remittance software, cross border payments platform, branchless banking, banking as a service, BaaS, corporate expense management software, fintech platform provider, payment gateway development, loan origination system, loan management system, expense management software, merchant acquiring platform, digital wallet merchant acquiring, UPI merchant acquiring, QR payments, POS payment platform" },
-      { property: "og:title", content: "Fintech Solutions — Wallets, Loyalty, Payment Gateway | Mascons" },
-      { property: "og:description", content: "Launch-ready fintech platforms under your brand: wallets, cards, remittance, BaaS, lending, merchant acquiring, loyalty and payment gateways." },
+      { property: "og:title", content: "15 Launch-Ready Fintech Platforms | Mascons" },
+      { property: "og:description", content: "Payments, card processing, stablecoin remittance, banking and AI business lending — 15 customizable fintech platforms under your brand." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://mascons.in/services" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -39,8 +39,8 @@ export const Route = createFileRoute("/services")({
           name: "Fintech-as-a-Service by Mascons",
           provider: { "@type": "Organization", name: "Mascons", url: "https://mascons.in" },
           areaServed: "Worldwide",
-          serviceType: ["Digital Wallet", "Card Management", "Remittance Platform", "HRMS & Expense Management", "Branchless Banking", "Banking as a Service", "Loan Origination & Management System", "Merchant Acquiring Platform", "Loyalty & Rewards Platform", "Payment Gateway"],
-          description: "White-label fintech platforms — wallets, card issuing, remittance, branchless banking, HRMS & expense management, BaaS APIs, lending, merchant acquiring, loyalty & rewards and payment gateways.",
+          serviceType: ["Digital Wallet", "Card Management", "Remittance Platform", "HRMS & Expense Management", "Branchless Banking", "Banking as a Service", "Loan Origination & Management System", "Merchant Acquiring Platform", "Loyalty & Rewards Platform", "Payment Gateway", "Card Processor", "Stablecoin Remittance", "UPI Switch", "AI Business Lending", "Payment Orchestration"],
+          description: "15 customizable fintech platforms for digital payments, merchant payments, cross-border transfers, card processing, banking and lending.",
         }),
       },
     ],
@@ -180,6 +180,61 @@ const services = [
       "Reporting and integration tools for payment operations",
     ],
   },
+  {
+    icon: Cpu,
+    image: null,
+    title: "Card Processor",
+    desc: "Power the transaction lifecycle behind your card programs. Connect issuing, authorisation and settlement in a dedicated processing platform, alongside your card management solution.",
+    features: [
+      "Card issuing transaction processing",
+      "Payment authorisation workflows",
+      "Transaction settlement operations",
+    ],
+  },
+  {
+    icon: Coins,
+    image: null,
+    title: "Stablecoin Remittance",
+    desc: "Connect fiat transfers with on-chain settlement for cross-border payments. Enable fiat-in and fiat-out journeys with 24/7 stablecoin settlement, subject to partner availability and local regulatory requirements.",
+    features: [
+      "Fiat-in and fiat-out payment journeys",
+      "24/7 on-chain stablecoin settlement",
+      "Cross-border transfers through supported corridors",
+    ],
+  },
+  {
+    icon: Network,
+    image: null,
+    title: "UPI Switch",
+    desc: "Bring UPI switching into your bank or payment app. Support India-linked digital payment experiences with a dedicated switch for UPI transaction flows.",
+    features: [
+      "UPI transaction switching",
+      "Integration for banks and payment applications",
+      "Support for India-linked payment use cases",
+    ],
+  },
+  {
+    icon: BrainCircuit,
+    image: null,
+    title: "AI Business Lending",
+    desc: "Support business lending decisions with AI-assisted scoring and multi-lender matching. Complement your loan origination platform with a focused capability for assessing businesses and connecting them with lenders.",
+    features: [
+      "AI-assisted business credit scoring",
+      "Multi-lender matching",
+      "Decision support for business lending teams",
+    ],
+  },
+  {
+    icon: Workflow,
+    image: null,
+    title: "Payment Orchestration",
+    desc: "Connect multiple payment gateways through one API. Coordinate payment providers and smart routing in one orchestration layer, without treating each gateway as a separate integration.",
+    features: [
+      "One API connecting multiple payment gateways",
+      "Smart transaction routing",
+      "A unified layer for payment provider integrations",
+    ],
+  },
 ];
 
 function ServicesPage() {
@@ -201,7 +256,8 @@ function ServicesPage() {
           <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-3xl leading-relaxed">
             Our fintech suite gives businesses, banks, NBFCs, and enterprises the ability to launch,
             manage, and scale financial products under their own brand — powered by Mascons' battle-tested
-            infrastructure.
+            infrastructure. Choose from 15 launch-ready, customizable platforms across payments,
+            card processing, cross-border transfers, banking and lending.
           </p>
           <div className="mt-8 flex gap-4">
             <Button asChild variant="hero" size="lg"><Link to="/book-a-demo">Book a Demo</Link></Button>
@@ -237,8 +293,17 @@ function ServicesPage() {
         <div className="grid gap-6 md:grid-cols-2">
           {services.map((s, i) => (
             <article key={s.title} className="glass-card rounded-2xl overflow-hidden shadow-card hover:shadow-elevated transition-all flex flex-col">
-              <div className="relative aspect-[16/10] overflow-hidden">
-                <img src={s.image} alt={`${s.title} — Mascons fintech platform`} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 hover:scale-105" loading="lazy" width={1280} height={800} />
+              <div className="relative aspect-[16/10] overflow-hidden bg-gradient-hero">
+                {s.image ? (
+                  <img src={s.image} alt={`${s.title} — Mascons fintech platform`} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 hover:scale-105" loading="lazy" width={1280} height={800} />
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+                    <div className="absolute inset-0 grid-bg opacity-30" />
+                    <div className="rounded-full border border-accent/20 bg-accent/5 p-8 mb-12">
+                      <s.icon className="h-20 w-20 text-accent" strokeWidth={1} />
+                    </div>
+                  </div>
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent" />
                 <h2 className="absolute bottom-0 left-0 max-w-[90%] p-5 md:p-7 text-xl md:text-3xl font-bold leading-tight text-foreground">{s.title}</h2>
               </div>
@@ -247,7 +312,7 @@ function ServicesPage() {
                   <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-brand shadow-glow">
                     <s.icon className="h-6 w-6 text-brand-foreground" />
                   </div>
-                  <span className="text-xs text-muted-foreground font-mono">0{i + 1}</span>
+                  <span className="text-xs text-muted-foreground font-mono">{String(i + 1).padStart(2, "0")}</span>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">{s.desc}</p>
                 <ul className="mt-6 space-y-2.5">
