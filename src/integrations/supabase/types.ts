@@ -24,6 +24,7 @@ export type Database = {
           message: string
           subject: string
         }
+        ComputedFields: never
         Insert: {
           company?: string | null
           created_at?: string
@@ -58,6 +59,7 @@ export type Database = {
           last_name: string
           phone: string | null
         }
+        ComputedFields: never
         Insert: {
           company: string
           company_size?: string | null
