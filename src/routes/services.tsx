@@ -1,9 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Wallet, CreditCard, Send, Receipt, Building2, Layers, Landmark, Store, Gift, Banknote, ArrowRight, CheckCircle2, Cpu, Coins, Network, BrainCircuit, Workflow } from "lucide-react";
-import fintechHero from "@/assets/fintech-global-team.jpg";
-import walletPhoto from "@/assets/merchant-counter-payment.jpg";
-import globalPhoto from "@/assets/cross-border-people.jpg";
 import walletMobile from "@/assets/product-digital-wallet.jpg";
 import cardsPlatform from "@/assets/product-card-management.jpg";
 import remittancePhoto from "@/assets/product-remittance-reference.jpg";
@@ -237,115 +234,146 @@ const services = [
   },
 ];
 
+const capabilities = [
+  {
+    id: "digital-payments", title: "Digital payments", icon: Wallet, image: walletMobile,
+    outcome: "Make everyday money movement simple.",
+    description: "Branded wallets, accessible banking and rewards that keep customers connected.",
+    products: [
+      { title: "Digital Wallet", summary: "Multi-currency wallets for transfers, QR and bill payments." },
+      { title: "UPI Switch", summary: "UPI transaction switching for banks and payment apps." },
+      { title: "Branchless Banking Platform", summary: "Agent networks and mobile-first banking without branches." },
+      { title: "Loyalty & Rewards Platform", summary: "Points, cashback and memberships that reward engagement." },
+    ],
+  },
+  {
+    id: "merchant-payments", title: "Merchant payments", icon: Store, image: merchantAcquiring,
+    outcome: "Help businesses accept more ways to pay.",
+    description: "From in-store acceptance to online checkout and multi-provider routing.",
+    products: [
+      { title: "Merchant Acquiring Platform", summary: "QR, POS and online payment acceptance for merchants." },
+      { title: "Payment Gateway", summary: "One checkout for cards, wallets and local payment methods." },
+      { title: "Payment Orchestration", summary: "Connect multiple gateways through one API with smart routing." },
+    ],
+  },
+  {
+    id: "cross-border", title: "Cross-border", icon: Send, image: remittancePhoto,
+    outcome: "Move money across markets.",
+    description: "Fiat and stablecoin payment journeys for international transfers.",
+    products: [
+      { title: "Remittance Platform", summary: "Multi-corridor transfers with FX routing and flexible payouts." },
+      { title: "Stablecoin Remittance", summary: "Fiat-in and fiat-out journeys with on-chain settlement." },
+    ],
+  },
+  {
+    id: "card-processing", title: "Card processing", icon: CreditCard, image: cardsPlatform,
+    outcome: "Build and run your own card programs.",
+    description: "Card issuance and controls, connected to the transaction processing lifecycle.",
+    products: [
+      { title: "Card Management Solution", summary: "Issue and manage prepaid, debit and credit card programs." },
+      { title: "Card Processor", summary: "Issuing transaction processing, authorisation and settlement." },
+    ],
+  },
+  {
+    id: "banking-lending", title: "Banking & lending", icon: Landmark, image: baasApi,
+    outcome: "Embed banking. Simplify lending and operations.",
+    description: "Banking APIs, digital lending and tools for people and business expenses.",
+    products: [
+      { title: "Banking as a Service (BaaS)", summary: "Modular APIs for accounts, payments and card capabilities." },
+      { title: "Loan Origination & Management System", summary: "Manage lending from application to disbursement and recovery." },
+      { title: "AI Business Lending", summary: "AI-assisted business credit scoring and multi-lender matching." },
+      { title: "HRMS & Expense Management", summary: "Employee workflows, receipt capture and expense approvals." },
+    ],
+  },
+];
+
 function ServicesPage() {
   return (
     <div>
-      {/* HERO */}
-      <section className="relative overflow-hidden bg-gradient-hero border-b border-border/50">
-        <div className="absolute inset-0 grid-bg opacity-30" />
-        <div
-          className="absolute inset-0 opacity-25"
-          style={{ backgroundImage: `url(${fintechHero})`, backgroundSize: "cover", backgroundPosition: "center" }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-background/70 to-background" />
-        <div className="relative mx-auto max-w-7xl px-4 md:px-8 py-24 md:py-32">
-          <p className="text-sm font-semibold text-accent uppercase tracking-widest">Solutions</p>
-          <h1 className="mt-4 text-4xl md:text-6xl font-bold tracking-tight max-w-4xl leading-[1.05]">
-            Launch financial products <span className="text-gradient-brand">under your brand.</span>
-          </h1>
-          <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-3xl leading-relaxed">
-            Our fintech suite gives businesses, banks, NBFCs, and enterprises the ability to launch,
-            manage, and scale financial products under their own brand — powered by Mascons' battle-tested
-            infrastructure. Choose from 15 launch-ready, customizable platforms across payments,
-            card processing, cross-border transfers, banking and lending.
-          </p>
-          <div className="mt-8 flex gap-4">
-            <Button asChild variant="hero" size="lg"><Link to="/book-a-demo">Book a Demo</Link></Button>
-            <Button asChild variant="glow" size="lg"><Link to="/contact">Contact Us</Link></Button>
+      <section className="border-b border-border/50 bg-gradient-hero">
+        <div className="mx-auto max-w-7xl px-4 md:px-8 pt-14 pb-10 md:pt-20 md:pb-12">
+          <div className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-widest text-accent">
+            <span>Our solutions</span>
+            <span className="h-1 w-1 rounded-full bg-muted-foreground" aria-hidden="true" />
+            <span className="text-muted-foreground">15 launch-ready platforms</span>
           </div>
+          <div className="mt-5 grid lg:grid-cols-[1.2fr_1fr] gap-6 lg:gap-14 items-end">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] max-w-3xl">
+              Your financial products.<br /><span className="text-gradient-brand">Our technology.</span>
+            </h1>
+            <div>
+              <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-xl">
+                Accept payments, move money, issue cards or launch a lending business.
+                Choose the capabilities you need — delivered under your brand.
+              </p>
+              <Button asChild variant="hero" className="mt-5"><Link to="/book-a-demo">Find your solution <ArrowRight className="ml-1 h-4 w-4" /></Link></Button>
+            </div>
+          </div>
+          <nav aria-label="Solution categories" className="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+            {capabilities.map((group) => (
+              <Link key={group.id} to="/services" hash={group.id} className="flex items-center gap-2 rounded-lg border border-border bg-surface/50 p-3 text-sm font-medium hover:border-accent/40 hover:bg-surface-elevated transition-colors">
+                <group.icon className="h-4 w-4 shrink-0 text-accent" />
+                <span>{group.title}</span>
+              </Link>
+            ))}
+          </nav>
         </div>
       </section>
 
-      {/* VISUAL STRIP */}
-      <section className="mx-auto max-w-7xl px-4 md:px-8 pt-16">
-        <div className="grid md:grid-cols-2 gap-6">
-          <div className="relative overflow-hidden rounded-2xl glass-card aspect-[16/10] shadow-card">
-            <img src={walletPhoto} alt="Customer using a mobile wallet and payment card" className="absolute inset-0 h-full w-full object-cover" loading="lazy" width={1408} height={912} />
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
-            <div className="absolute bottom-0 left-0 p-6">
-              <p className="text-xs font-semibold text-accent uppercase tracking-widest">Wallet & Cards</p>
-              <h3 className="mt-1 text-xl font-bold">Your brand, in every customer's pocket</h3>
+      <div className="mx-auto max-w-7xl px-4 md:px-8 py-10 md:py-14 space-y-6">
+        {capabilities.map((group, i) => (
+          <section key={group.id} id={group.id} aria-labelledby={`${group.id}-title`} className="scroll-mt-24 grid md:grid-cols-[0.85fr_1.6fr] overflow-hidden rounded-2xl border border-border bg-card">
+            <div className="relative p-6 md:p-7 border-b md:border-b-0 md:border-r border-border bg-surface/40">
+              <div className="flex items-center justify-between mb-4">
+                <group.icon className="h-5 w-5 text-accent" />
+                <span className="text-xs font-mono text-muted-foreground">0{i + 1} / 05</span>
+              </div>
+              <h2 id={`${group.id}-title`} className="text-2xl font-bold tracking-tight">{group.title}</h2>
+              <p className="mt-2 text-sm font-medium text-foreground/85">{group.outcome}</p>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{group.description}</p>
+              <img src={group.image} alt={`${group.title} in practice`} width={1280} height={800} loading="lazy" className="mt-5 h-28 md:h-32 w-full rounded-lg object-cover" />
             </div>
-          </div>
-          <div className="relative overflow-hidden rounded-2xl glass-card aspect-[16/10] shadow-card">
-            <img src={globalPhoto} alt="Global payments team reviewing international transaction corridors" className="absolute inset-0 h-full w-full object-cover" loading="lazy" width={1408} height={912} />
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
-            <div className="absolute bottom-0 left-0 p-6">
-              <p className="text-xs font-semibold text-accent uppercase tracking-widest">Global Rails</p>
-              <h3 className="mt-1 text-xl font-bold">Cross-border payments, ready to launch</h3>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SERVICES */}
-      <section className="mx-auto max-w-7xl px-4 md:px-8 py-12">
-        <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 items-start">
-          {services.map((s, i) => (
-            <article key={s.title} className="glass-card rounded-xl overflow-hidden shadow-card hover:shadow-elevated transition-all flex flex-col min-w-0">
-              <div className="relative h-36 overflow-hidden bg-gradient-hero">
-                {s.image ? (
-                  <img src={s.image} alt={`${s.title} — Mascons fintech platform`} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 hover:scale-105" loading="lazy" width={1280} height={800} />
-                ) : (
-                  <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
-                    <div className="absolute inset-0 grid-bg opacity-30" />
-                    <div className="rounded-full border border-accent/20 bg-accent/5 p-4">
-                      <s.icon className="h-12 w-12 text-accent" strokeWidth={1} />
+            <div className="px-5 md:px-7 py-2 divide-y divide-border">
+              {group.products.map((product) => {
+                const service = services.find((item) => item.title === product.title);
+                if (!service) return null;
+                return (
+                  <details key={service.title} className="group py-4">
+                    <summary className="flex cursor-pointer list-none items-start gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-4 [&::-webkit-details-marker]:hidden">
+                      <div className="min-w-0 flex-1">
+                        <h3 className="text-base font-semibold leading-snug group-open:text-accent">{service.title}</h3>
+                        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{product.summary}</p>
+                      </div>
+                      <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-border text-accent group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
+                    </summary>
+                    <div className="mt-4 border-l-2 border-accent/30 pl-4">
+                      <p className="text-sm leading-relaxed text-muted-foreground">{service.desc}</p>
+                      <ul className="mt-3 space-y-2">
+                        {service.features.map((feature) => (
+                          <li key={feature} className="flex items-start gap-2 text-sm text-foreground/85">
+                            <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-accent" /><span>{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <Link to="/book-a-demo" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent">Discuss this solution <ArrowRight className="h-4 w-4" /></Link>
                     </div>
-                  </div>
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent" />
-              </div>
-              <div className="p-5 flex-1 flex flex-col">
-                <div className="flex items-center gap-2 mb-3">
-                  <div className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-gradient-brand">
-                    <s.icon className="h-4 w-4 text-brand-foreground" />
-                  </div>
-                  <span className="text-xs text-muted-foreground font-mono">{String(i + 1).padStart(2, "0")}</span>
-                </div>
-                <h2 className="text-lg font-bold leading-snug text-foreground mb-2">{s.title}</h2>
-                <p className="text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
-                <details className="group mt-4 border-t border-border/50 pt-3">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-medium text-accent [&::-webkit-details-marker]:hidden">
-                    <span>View features</span>
-                    <span className="text-lg leading-none group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
-                  </summary>
-                <ul className="mt-3 space-y-2">
-                  {s.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2.5 text-sm">
-                      <CheckCircle2 className="h-4 w-4 text-accent mt-0.5 shrink-0" />
-                      <span className="text-foreground/85">{f}</span>
-                    </li>
-                  ))}
-                </ul>
-                </details>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+                  </details>
+                );
+              })}
+            </div>
+          </section>
+        ))}
+      </div>
 
-      {/* CTA */}
-      <section className="mx-auto max-w-4xl px-4 md:px-8 py-24 text-center">
-        <h2 className="text-3xl md:text-5xl font-bold tracking-tight">
-          See it live on <span className="text-gradient-brand">your data.</span>
-        </h2>
-        <p className="mt-5 text-lg text-muted-foreground">
-          A 45-minute demo with real products, real data, and real ROI conversations.
-        </p>
-        <Button asChild variant="hero" size="xl" className="mt-10">
-          <Link to="/book-a-demo">Book a Demo <ArrowRight className="ml-1 h-4 w-4" /></Link>
-        </Button>
+      <section className="mx-auto max-w-7xl px-4 md:px-8 pb-8">
+        <div className="rounded-2xl border border-accent/20 bg-gradient-hero p-7 md:p-10 grid md:grid-cols-[1fr_auto] gap-6 items-center">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-accent">Built around your business</p>
+            <h2 className="mt-3 text-2xl md:text-3xl font-bold">Not sure which platform fits?</h2>
+            <p className="mt-3 text-muted-foreground max-w-2xl">Tell us what you want to launch. We’ll help you choose a ready platform or discuss a custom fintech build.</p>
+          </div>
+          <Button asChild variant="hero" size="lg"><Link to="/book-a-demo">Book a Demo <ArrowRight className="ml-1 h-4 w-4" /></Link></Button>
+        </div>
       </section>
     </div>
   );

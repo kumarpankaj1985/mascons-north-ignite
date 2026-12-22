@@ -32,3 +32,5 @@
 - [x] Add the five launch-ready deck products to Solutions and update the homepage product count
 - [x] Remove the Canada office address from the website while keeping Bengaluru
 - [x] Verify all fifteen products and address changes on desktop and mobile
+- [x] Recreate Solutions as a clear capability overview with short summaries and accessible full product details
+- [x] Check the redesigned overview, all fifteen products and detail controls on desktop and phone
