@@ -289,33 +289,38 @@ function ServicesPage() {
       </section>
 
       {/* SERVICES */}
-      <section className="mx-auto max-w-7xl px-4 md:px-8 py-20">
-        <div className="grid gap-6 md:grid-cols-2">
+      <section className="mx-auto max-w-7xl px-4 md:px-8 py-12">
+        <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 items-start">
           {services.map((s, i) => (
-            <article key={s.title} className="glass-card rounded-2xl overflow-hidden shadow-card hover:shadow-elevated transition-all flex flex-col">
-              <div className="relative aspect-[16/10] overflow-hidden bg-gradient-hero">
+            <article key={s.title} className="glass-card rounded-xl overflow-hidden shadow-card hover:shadow-elevated transition-all flex flex-col min-w-0">
+              <div className="relative h-36 overflow-hidden bg-gradient-hero">
                 {s.image ? (
                   <img src={s.image} alt={`${s.title} — Mascons fintech platform`} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 hover:scale-105" loading="lazy" width={1280} height={800} />
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
                     <div className="absolute inset-0 grid-bg opacity-30" />
-                    <div className="rounded-full border border-accent/20 bg-accent/5 p-8 mb-12">
-                      <s.icon className="h-20 w-20 text-accent" strokeWidth={1} />
+                    <div className="rounded-full border border-accent/20 bg-accent/5 p-4">
+                      <s.icon className="h-12 w-12 text-accent" strokeWidth={1} />
                     </div>
                   </div>
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent" />
-                <h2 className="absolute bottom-0 left-0 max-w-[90%] p-5 md:p-7 text-xl md:text-3xl font-bold leading-tight text-foreground">{s.title}</h2>
               </div>
-              <div className="p-8 flex-1 flex flex-col">
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-brand shadow-glow">
-                    <s.icon className="h-6 w-6 text-brand-foreground" />
+              <div className="p-5 flex-1 flex flex-col">
+                <div className="flex items-center gap-2 mb-3">
+                  <div className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-gradient-brand">
+                    <s.icon className="h-4 w-4 text-brand-foreground" />
                   </div>
                   <span className="text-xs text-muted-foreground font-mono">{String(i + 1).padStart(2, "0")}</span>
                 </div>
-                <p className="text-muted-foreground leading-relaxed">{s.desc}</p>
-                <ul className="mt-6 space-y-2.5">
+                <h2 className="text-lg font-bold leading-snug text-foreground mb-2">{s.title}</h2>
+                <p className="text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
+                <details className="group mt-4 border-t border-border/50 pt-3">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-medium text-accent [&::-webkit-details-marker]:hidden">
+                    <span>View features</span>
+                    <span className="text-lg leading-none group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
+                  </summary>
+                <ul className="mt-3 space-y-2">
                   {s.features.map((f) => (
                     <li key={f} className="flex items-start gap-2.5 text-sm">
                       <CheckCircle2 className="h-4 w-4 text-accent mt-0.5 shrink-0" />
@@ -323,6 +328,7 @@ function ServicesPage() {
                     </li>
                   ))}
                 </ul>
+                </details>
               </div>
             </article>
           ))}
