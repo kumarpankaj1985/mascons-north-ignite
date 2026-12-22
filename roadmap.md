@@ -28,3 +28,4 @@
 - [x] Permanently redirect the old card and branchless-banking URLs to Solutions
 - [x] Correct robots and sitemap to mascons.in and exclude deleted standalone AI content
 - [x] Verify both redirects, sitemap destinations, and desktop/mobile navigation
+- [x] Review the company deck against website products and record owner confirmation that all five additions are launch-ready
